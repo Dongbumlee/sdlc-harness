@@ -340,6 +340,17 @@ Every check in the harness belongs to exactly one class:
 A check whose class is unstated is Class 2. Promoting a check to Class 1
 is a base-definition change, not an editing choice in a single file.
 
+### 5.1 Approval points and side effects
+
+Where a flow pauses for a human approval, every side effect of that
+flow sits after the approval point: the order is pause → approval →
+effect. A side effect is anything that leaves the workspace or cannot
+be taken back by editing files — opening or merging a pull request,
+sending a message or a post, deleting a record, a payment-shaped
+action. An effect placed before its approval point is a defect in the
+flow's definition: after a resume, the flow cannot tell whether the
+effect already happened, and runs it twice.
+
 ## 6. Rounds, convergence, and escalation
 
 ### 6.1 Convergence rule (every phase-exit review)
@@ -413,6 +424,23 @@ domain pulls that domain into the round.
   to the REQ and the architecture checklist to the proposal and ADR —
   under the same convergence rule (§6.1). The separate-rounds reading
   of §6.2's Small row applies to every other phase exit.
+
+### 6.6 Finding returns
+
+A return that sends findings back for fixing — from the panel, a
+phase-exit review, or a verification step — carries three blocks:
+
+- **Expected** — the outcome the finding requires.
+- **Saw** — what was actually observed, with the evidence location
+  (file, log, rendered surface).
+- **Dead ends** — approaches already tried against this finding and
+  abandoned, each with the reason it stopped. The list accumulates
+  across rounds: a later round's return carries the earlier rounds'
+  dead ends forward.
+
+The fixing side does not retry a listed dead end without new evidence
+that reopens it. A return missing a block is incomplete; the reviewer
+names the missing block instead of re-reviewing.
 
 ## 7. Pit-stop counting (failure ledger)
 
